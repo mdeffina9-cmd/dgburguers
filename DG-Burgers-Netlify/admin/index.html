@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DG Burgers · Administración</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="auth-shell" id="authShell">
+    <section class="auth-card">
+      <div class="mark">DG</div><p class="eyebrow">Área privada</p><h1>Administrá<br>tu negocio.</h1><p class="muted">Ingresá para gestionar el menú y las ventas de DG Burgers.</p>
+      <form id="registerForm" class="auth-form"><h2>Crear cuenta</h2><label>Nombre<input id="registerName" required autocomplete="name" placeholder="Tu nombre"></label><label>Correo<input id="registerEmail" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"></label><label>Contraseña<input id="registerPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label><button class="primary" type="submit">Registrarme →</button><p>¿Ya tenés una cuenta? <button class="text-button" data-view="login" type="button">Ingresar</button></p></form>
+      <form id="loginForm" class="auth-form hidden"><h2>Ingresar</h2><label>Correo<input id="loginEmail" type="email" required autocomplete="email"></label><label>Contraseña<input id="loginPassword" type="password" required autocomplete="current-password"></label><button class="primary" type="submit">Entrar al panel →</button><p>¿Primera vez? <button class="text-button" data-view="register" type="button">Crear cuenta</button></p></form>
+      <p class="notice">Este acceso es local a este navegador.</p>
+    </section>
+  </main>
+  <div id="adminApp" class="app hidden">
+    <aside><div class="logo">DG <span>BURGERS</span></div><p class="side-label">Administración</p><nav><button class="nav active" data-section="dashboard">Resumen</button><button class="nav" data-section="orders">Pedidos</button><button class="nav" data-section="menu">Menú y costos</button></nav><div class="profile"><strong id="adminName"></strong><button class="logout" id="logout">Cerrar sesión</button></div></aside>
+    <section class="content">
+      <header><div><p class="eyebrow">DG Burgers</p><h1 id="pageTitle">Resumen de hoy</h1></div><button class="primary" id="newOrder">+ Registrar pedido</button></header>
+      <section id="dashboard" class="page active"><div class="metrics"><article><span>Pedidos de hoy</span><strong id="ordersCount">0</strong></article><article><span>Ventas del día</span><strong id="salesTotal">$0</strong></article><article><span>Costos</span><strong id="costTotal">$0</strong></article><article class="profit"><span>Ganancia estimada</span><strong id="profitTotal">$0</strong></article></div><div class="panel"><div class="panel-title"><h2>Pedidos de hoy</h2><button class="text-button" data-section="orders">Ver todos</button></div><div id="todayOrders" class="order-list"></div></div></section>
+      <section id="orders" class="page"><div class="panel"><div class="panel-title"><div><h2>Registro de pedidos</h2><p class="muted">Pedidos cargados durante el día.</p></div><button class="primary" id="newOrder2">+ Nuevo pedido</button></div><div id="allOrders" class="order-list"></div></div></section>
+      <section id="menu" class="page"><div class="panel"><div class="panel-title"><div><h2>Productos y rentabilidad</h2><p class="muted">Editá precios y costos para actualizar el cálculo de ganancias.</p></div><button class="primary" id="newProduct">+ Producto</button></div><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Precio de venta</th><th>Costo</th><th>Ganancia unitaria</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div></div></section>
+    </section>
+  </div>
+  <dialog id="orderDialog"><form id="orderForm" method="dialog"><div class="dialog-head"><h2>Registrar pedido</h2><button class="close" value="cancel" aria-label="Cerrar">×</button></div><label>Nombre del cliente<input id="orderCustomer" required placeholder="Ej. Sofía Gómez"></label><label>Detalle del pedido<textarea id="orderDetails" required placeholder="Ej. 2 DG Simple con cheddar extra"></textarea></label><div class="two"><label>Total cobrado<input id="orderPrice" type="number" min="0" required placeholder="0"></label><label>Costo estimado<input id="orderCost" type="number" min="0" required placeholder="0"></label></div><label>Estado<select id="orderStatus"><option>Nuevo</option><option>En preparación</option><option>Entregado</option><option>Cancelado</option></select></label><button class="primary" type="submit">Guardar pedido</button></form></dialog>
+  <dialog id="productDialog"><form id="productForm" method="dialog"><div class="dialog-head"><h2 id="productDialogTitle">Producto</h2><button class="close" value="cancel" aria-label="Cerrar">×</button></div><input id="productId" type="hidden"><label>Nombre<input id="productName" required></label><div class="two"><label>Precio de venta<input id="productPrice" type="number" min="0" required></label><label>Costo<input id="productCost" type="number" min="0" required></label></div><button class="primary" type="submit">Guardar producto</button></form></dialog>
+</body>
+</html>
